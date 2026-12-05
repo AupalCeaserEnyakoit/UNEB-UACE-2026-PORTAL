@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="UNEB UACE 2026 Help Desk form for candidates, parents, and schools to submit enquiries and visit the official UNEB website.">
+    <title>Help Desk | UNEB UACE 2026 Candidate Support Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-brand">
+            <div class="brand-left">
+                <div class="brand-seal" aria-hidden="true">
+                    <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 3L5 8.5V17.5C5 25.4 10.55 32.1 18 34C25.45 32.1 31 25.4 31 17.5V8.5L18 3Z" fill="#0b2d52" stroke="#d4a017" stroke-width="2"/>
+                        <path d="M12 13H24M12 18H24M12 23H19" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>UNEB UACE 2026 Candidate Support Portal</h1>
+                    <p class="brand-subtitle">Uganda National Examinations Board &bull; National Candidate Information Desk</p>
+                </div>
+            </div>
+            <span class="season-pill"><span class="season-dot" aria-hidden="true"></span>UACE 2026: 7 Nov &ndash; 5 Dec</span>
+        </div>
+        <nav class="main-nav" aria-label="Primary Navigation">
+            <div class="container">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="timetable.html">UACE Timetable</a></li>
+                    <li><a href="helpdesk.html" class="active" aria-current="page">Help Desk</a></li>
+                    <li><a href="malpractice.html">Malpractice &amp; Rules</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="content-section" aria-labelledby="helpdesk-heading">
+            <span class="eyebrow">Support &amp; Enquiries</span>
+            <h2 id="helpdesk-heading">UACE 2026 Candidate &amp; Parent Help Desk</h2>
+            <p>
+                Have a question about examination paper dates, permitted materials, candidate registration, or reporting
+                examination irregularities? Complete the support form below. Fields marked with
+                <span class="required-mark">*</span> are compulsory.
+            </p>
+
+            <form class="helpdesk-form" action="helpdesk.html" method="get">
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label for="full-name">Full Name <span class="required-mark">*</span></label>
+                        <input
+                            type="text"
+                            id="full-name"
+                            name="full_name"
+                            placeholder="e.g. Namukasa Sarah"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address <span class="required-mark">*</span></label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="e.g. sarah.namukasa@example.com"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label for="telephone">Telephone Number <span class="required-mark">*</span></label>
+                        <input
+                            type="tel"
+                            id="telephone"
+                            name="telephone"
+                            placeholder="e.g. +256 772 123 456"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="uace-index">UACE Index Number <span class="required-mark">*</span></label>
+                        <!--
+                            UACE Index Number Pattern Explanation (Question 3c):
+                            pattern="U[0-9]{4}/[0-9]{3}"
+                            - "U"         : Matches the mandatory uppercase letter 'U' indicating a Uganda examination centre.
+                            - "[0-9]{4}"  : Matches exactly four digits (0-9) representing the school/centre code (e.g., 0042).
+                            - "/"         : Matches the literal forward slash separator.
+                            - "[0-9]{3}"  : Matches exactly three digits (0-9) representing the candidate's sequential number (e.g., 518).
+                            Valid example: U0042/518
+                        -->
+                        <input
+                            type="text"
+                            id="uace-index"
+                            name="uace_index"
+                            pattern="U[0-9]{4}/[0-9]{3}"
+                            title="Enter a valid UNEB UACE index number: uppercase U, 4 digits, slash (/), and 3 digits (e.g. U0042/518)"
+                            placeholder="e.g. U0042/518"
+                            required
+                        >
+                        <span class="form-hint">Format: Uppercase <strong>U</strong> + 4 centre digits + <strong>/</strong> + 3 candidate digits (e.g. U0042/518).</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="district">District <span class="required-mark">*</span></label>
+                    <select id="district" name="district" required>
+                        <option value="">-- Select Your District --</option>
+                        <option value="Kampala">Kampala</option>
+                        <option value="Wakiso">Wakiso</option>
+                        <option value="Mukono">Mukono</option>
+                        <option value="Gulu">Gulu</option>
+                        <option value="Mbarara">Mbarara</option>
+                        <option value="Jinja">Jinja</option>
+                        <option value="Mbale">Mbale</option>
+                        <option value="Lira">Lira</option>
+                        <option value="Arua">Arua</option>
+                        <option value="Masaka">Masaka</option>
+                    </select>
+                </div>
+
+                <fieldset class="form-fieldset">
+                    <legend>Type of Person Asking <span class="required-mark">*</span></legend>
+                    <div class="option-list">
+                        <label class="option-item">
+                            <input type="radio" name="enquirer_type" value="Candidate" required>
+                            Candidate
+                        </label>
+                        <label class="option-item">
+                            <input type="radio" name="enquirer_type" value="Parent">
+                            Parent
+                        </label>
+                        <label class="option-item">
+                            <input type="radio" name="enquirer_type" value="School">
+                            School
+                        </label>
+                    </div>
+                </fieldset>
+
+                <fieldset class="form-fieldset">
+                    <legend>Topic of Enquiry (Select all that apply)</legend>
+                    <div class="option-list">
+                        <label class="option-item">
+                            <input type="checkbox" name="topic" value="timetable">
+                            Paper Timetable &amp; Dates
+                        </label>
+                        <label class="option-item">
+                            <input type="checkbox" name="topic" value="rules">
+                            Examination Room Items &amp; Rules
+                        </label>
+                        <label class="option-item">
+                            <input type="checkbox" name="topic" value="malpractice">
+                            Reporting Examination Malpractice
+                        </label>
+                        <label class="option-item">
+                            <input type="checkbox" name="topic" value="registration">
+                            Registration / Index Number Issue
+                        </label>
+                        <label class="option-item">
+                            <input type="checkbox" name="topic" value="other">
+                            Other Enquiry
+                        </label>
+                    </div>
+                </fieldset>
+
+                <div class="form-group">
+                    <label for="message">Enquiry Message <span class="required-mark">*</span></label>
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="5"
+                        placeholder="Describe your question or report clearly..."
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Submit Enquiry</button>
+                </div>
+            </form>
+
+            <div class="external-portal-box">
+                <div>
+                    <h3>Official UNEB Website</h3>
+                    <p>Need official UNEB circulars, verified examination announcements, or national updates?</p>
+                </div>
+                <a href="https://uneb.ac.ug" target="_blank" rel="noopener noreferrer" class="btn-uneb" role="button">UNEB SITE &#8599;</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3>Portal Contact Details</h3>
+                    <p>Toll-Free Helpline: 0800 111 427 / 0800 211 077</p>
+                    <p>General Line: +256 312 260 753</p>
+                    <p>Email: <a href="mailto:support@uneb-uace-portal.ug">support@uneb-uace-portal.ug</a></p>
+                </div>
+                <div>
+                    <h3>Physical Address</h3>
+                    <p>Uganda National Examinations Board (UNEB)</p>
+                    <p>Plot 35, Martyrs Way, Ntinda</p>
+                    <p>P.O. Box 7066, Kampala, Uganda</p>
+                </div>
+                <div>
+                    <h3>Portal Links</h3>
+                    <p><a href="index.html">Home &amp; Exam Day Steps</a></p>
+                    <p><a href="timetable.html">UACE 2026 Timetable</a></p>
+                    <p><a href="helpdesk.html">Candidate &amp; Parent Help Desk</a></p>
+                    <p><a href="malpractice.html">Malpractice Reporting</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Uganda National Examinations Board (UNEB). All Rights Reserved. | UACE 2026 Candidate Support Portal Prototype</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
